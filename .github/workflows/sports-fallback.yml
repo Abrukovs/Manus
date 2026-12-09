@@ -1,0 +1,79 @@
+name: Fallback daily sports analysis
+
+on:
+  # 04:20 UTC = 07:20 Europe/Moscow. Manus normally runs at 07:00 MSK.
+  # The job exits without cost when today's report is already in the repository.
+  schedule:
+    - cron: "20 4 * * *"
+  workflow_dispatch:
+    inputs:
+      report_date:
+        description: "Дата отчёта YYYY-MM-DD (по умолчанию — дата MSK)"
+        required: false
+        type: string
+
+permissions:
+  contents: write
+
+concurrency:
+  group: fallback-sports-report
+  cancel-in-progress: false
+
+jobs:
+  fallback:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: Compute Moscow report date
+        id: date
+        shell: bash
+        run: |
+          if [ -n "${{ inputs.report_date }}" ]; then
+            echo "report_date=${{ inputs.report_date }}" >> "$GITHUB_OUTPUT"
+          else
+            echo "report_date=$(TZ=Europe/Moscow date +%F)" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Check whether Manus already published the report
+        id: guard
+        shell: bash
+        run: |
+          report="daily_sports_report_${{ steps.date.outputs.report_date }}.md"
+          if [ -s "$report" ]; then
+            echo "exists=true" >> "$GITHUB_OUTPUT"
+            echo "Report already exists: $report; fallback will not run."
+          else
+            echo "exists=false" >> "$GITHUB_OUTPUT"
+            echo "No report found: fallback may generate $report."
+          fi
+
+      - name: Generate fallback report
+        if: steps.guard.outputs.exists != 'true'
+        env:
+          REPORT_DATE: ${{ steps.date.outputs.report_date }}
+          ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          OPENAI_MODEL: ${{ vars.OPENAI_MODEL }}
+          SPORT_KEYS: ${{ vars.SPORT_KEYS }}
+        run: python3 sports_fallback.py
+
+      - name: Commit fallback report
+        if: steps.guard.outputs.exists != 'true'
+        shell: bash
+        run: |
+          report="daily_sports_report_${{ steps.date.outputs.report_date }}.md"
+          test -s "$report"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add "$report"
+          if git diff --cached --quiet; then
+            echo "No fallback report changes to commit."
+          else
+            git commit -m "Create fallback sports report ${{ steps.date.outputs.report_date }}"
+            git push
+          fi
