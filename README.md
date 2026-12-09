@@ -43,9 +43,13 @@ Workflow `.github/workflows/sports-fallback.yml` — резерв для V2.0 п
 В настройках репозитория добавьте Actions Secrets:
 
 - `ODDS_API_KEY` — ключ The Odds API для событий и линий;
-- `OPENAI_API_KEY` — ключ OpenAI-совместимого API для составления Markdown-отчёта.
+- один LLM-ключ: `GROQ_API_KEY`, `DEEPSEEK_API_KEY` или `OPENAI_API_KEY`.
 
-Необязательные Repository Variables: `OPENAI_MODEL` (по умолчанию `gpt-4o-mini`) и `SPORT_KEYS` (по умолчанию `tennis_atp,tennis_wta,icehockey_nhl,basketball_nba`).
+Для бесплатного режима рекомендуется `GROQ_API_KEY`. Workflow автоматически использует `https://api.groq.com/openai/v1` и модель `openai/gpt-oss-20b`. Groq публикует бесплатные лимиты, но они ограничены по запросам и токенам и могут изменяться.
+
+`DEEPSEEK_API_KEY` подключается аналогично через `https://api.deepseek.com` и модель `deepseek-flash`, но DeepSeek API тарифицируется по токенам и не должен считаться гарантированно бесплатным.
+
+Необязательные Repository Variables: `LLM_PROVIDER` (`groq`, `deepseek` или `openai`), `LLM_API_BASE`, `LLM_MODEL` и `SPORT_KEYS` (по умолчанию `tennis_atp,tennis_wta,icehockey_nhl,basketball_nba`). Если задан `GROQ_API_KEY`, он имеет приоритет над OpenAI; если задан только `DEEPSEEK_API_KEY`, используется DeepSeek.
 
 Резервный режим намеренно помечает свои отчёты как GitHub fallback. Он использует доступные event/odds feeds и может не иметь полного независимого модельного источника, официальных новостей составов или подтверждения стартовых составов. Поэтому он не подменяет полноценное многоисточниковое исследование Manus: при недостатке подтверждений должен публиковать отсутствие подходящих вариантов, а не выдумывать данные. Ставки не совершаются.
 

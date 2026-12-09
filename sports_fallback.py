@@ -81,11 +81,21 @@ def collect_events(now: datetime) -> list[dict]:
 
 
 def compose_report(events: list[dict], report_date: str, now: datetime) -> str:
-    api_key = os.environ.get("OPENAI_API_KEY", "").strip()
+    provider = os.environ.get("LLM_PROVIDER", "").strip().lower()
+    if provider == "groq" or os.environ.get("GROQ_API_KEY", "").strip():
+        api_key = os.environ.get("GROQ_API_KEY", "").strip()
+        base = os.environ.get("LLM_API_BASE", "https://api.groq.com/openai/v1").rstrip("/")
+        model = os.environ.get("LLM_MODEL", "openai/gpt-oss-20b")
+    elif provider == "deepseek" or os.environ.get("DEEPSEEK_API_KEY", "").strip():
+        api_key = os.environ.get("DEEPSEEK_API_KEY", "").strip()
+        base = os.environ.get("LLM_API_BASE", "https://api.deepseek.com").rstrip("/")
+        model = os.environ.get("LLM_MODEL", "deepseek-flash")
+    else:
+        api_key = os.environ.get("OPENAI_API_KEY", "").strip()
+        base = os.environ.get("LLM_API_BASE", "https://api.openai.com/v1").rstrip("/")
+        model = os.environ.get("LLM_MODEL", "gpt-4o-mini")
     if not api_key:
-        raise RuntimeError("OPENAI_API_KEY is not configured in GitHub Secrets")
-    base = os.environ.get("OPENAI_API_BASE", "https://api.openai.com/v1").rstrip("/")
-    model = os.environ.get("OPENAI_MODEL", "gpt-4o-mini")
+        raise RuntimeError("Configure one of OPENAI_API_KEY, GROQ_API_KEY, or DEEPSEEK_API_KEY in GitHub Secrets")
     system = """Ты составляешь резервный отчёт V2.0 на русском языке. Используй только JSON с матчами и линиями ниже; не выдумывай составы, новости, модели, вероятности и источники. Обязательное правило: без подтверждённого независимого источника вероятности не называй оценку независимой — пиши 'не предоставлена'. Не публикуй ставку при коэффициенте ниже 1.50, конфликте рынка или отсутствии подтверждения. Максимум два основных варианта из разных матчей, затем отдельные альтернативы. Футбол запрещён. Для хоккея отдельно объясняй 2-way ML с ОТ/буллитами и regulation-only 3-way; для баскетбола указывай учёт ОТ. Если данных недостаточно, честно напиши 'подходящих вариантов нет'. Ставки не совершаются."""
     user = {
         "report_date": report_date,
