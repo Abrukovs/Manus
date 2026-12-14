@@ -1,227 +1,249 @@
 # Ежедневный спортивный отчёт V2.0
 
-**Окно анализа:** 14.12.2026 05:00 MSK — 15.12.2026 05:00 MSK включительно.  
-**Язык:** русский.  
-**Правило отбора:** коэффициент не ниже 1.50; приоритет имеют вероятность успеха и согласие независимых источников. В отчёт включены только рынки, для которых одновременно подтверждены матч и пригодные данные. Отсутствие ставки означает исключение, а не прогноз на противоположную сторону.
+Основные варианты в актуальном окне: **Ottawa Senators 2-way ML** при коэффициенте не ниже **1.57** и **Colorado Avalanche 2-way ML** при коэффициенте не ниже **1.69**. Оба рынка относятся к победителю матча с учётом овертайма и буллитов. Ставки условны: перед началом нужно подтвердить актуальную цену, составы и статус стартовых вратарей.
 
-## Итоговое решение
+## Фактические границы окна
 
-В окно проходит один условный основной выбор: **Tamara Korpatsch ML в матче Anna-Lena Friedsam — Tamara Korpatsch**, только при повторном подтверждении матча и цены не ниже 1.50 перед началом. Ориентир доступной цены — 1.66–1.74. Модель Tennis Abstract оценивает победу Korpatsch в 66.9%, а snapshot с коэффициентом 1.74 соответствует рыночной вероятности 52.8% до учёта маржи.[1] [2] [3]
+**Окно анализа:** с **14.12.2026 18:18 MSK** до **15.12.2026 18:18 MSK**.
 
-Второй основной выбор не добавляется. В хоккее Ottawa имеет согласованное направление, но цена 2-way ML 1.57 короче модельной оценки. В баскетболе для South Dakota State есть сильный предматчевый индикатор 99%, однако проверенной цены ML нет. Остальные рынки не проходят одновременно фильтры цены, актуальности линии, состава и согласия источников.
+Матч включается во временной пул, если его фактическое начало попадает в этот интервал. События 14 декабря до 18:18 MSK исключены. События 15 декабря после 18:18 MSK исключены. Событие ровно в 15.12.2026 18:18 MSK относится к правой границе только при заранее принятом включительном правиле; в этом отчёте для практического отбора используется начало **не позже 18:18 MSK**.
+
+Предыдущая ошибка состояла в использовании другого окна, заканчивавшегося 15.12.2026 в 05:00 MSK. В этой версии граница перенесена на **18:18 MSK**.
+
+### Отдельное правило для Friedsam—Korpatsch
+
+Матч **Anna-Lena Friedsam — Tamara Korpatsch** относится к **15 декабря**, а не к 14 декабря. Если начало действительно подтверждено на **15.12.2026 18:00 MSK**, оно формально попадает внутрь нового окна и должно быть классифицировано как событие следующего календарного дня внутри окна. Однако проверяемые источники противоречат друг другу:
+
+- TennisLive указывает 15.12.2026 16:30 по местному времени Limoges. Это соответствует 15.12.2026 18:30 MSK и находится за правой границей окна на 12 минут.
+- JohnnyBet указывает 15.12 в 03:00 без часового пояса.
+- NB-Bet указывает 14.12 в 03:00.
+- Доступный официальный WTA Order of Play не дал в извлечённом содержимом подтверждённого времени этой пары.
+
+Поэтому матч **не включён в рекомендации и не используется как основной или альтернативный выбор**. Он перечислен ниже как рассмотренное, но исключённое событие. Если официальный WTA Scores или Order of Play позднее подтвердит именно 15.12.2026 18:00 MSK, его временная классификация изменится на «внутри окна, событие 15 декабря», но текущий отчёт всё равно не публикует ставку без согласованного времени и рынка.
+
+## Правило отбора
+
+В основные варианты допускаются не более двух рынков из разных матчей. Коэффициент должен быть не ниже 1.50. Приоритет получают независимая вероятность выше 50%, согласованное направление нескольких источников и подтверждённый рынок. Value не является обязательным условием.
+
+Коэффициенты приведены как доступный срез и могут измениться. Если цена опустилась ниже указанного порога, выбор аннулируется.
 
 ## Основные варианты
 
-| № | Матч | Рынок | Коэффициент | Независимая оценка | Уверенность | Решение |
-|---:|---|---|---:|---:|---|---|
-| 1 | Anna-Lena Friedsam — Tamara Korpatsch | Korpatsch ML | 1.666–1.74 | 66.9% Tennis Abstract Elo | Средняя | Условно брать после перепроверки |
+| № | Матч | Рынок | Коэффициент | Независимая оценка | Решение |
+|---:|---|---|---:|---:|---|
+| 1 | Buffalo Sabres — Ottawa Senators | Ottawa 2-way ML, с ОТ/буллитами | 1.55–1.57 | около 59–60% по независимым оценкам | Брать только от 1.57 |
+| 2 | Utah Mammoth — Colorado Avalanche | Colorado 2-way ML, с ОТ/буллитами | около 1.69 | 59.1% Dimers; направление поддерживают ещё два источника | Брать от 1.69 при подтверждённом составе |
 
-### 1. Tamara Korpatsch ML
+### 1. Ottawa Senators 2-way ML
 
-**Событие:** WTA 125 Open BLS de Limoges, 1/16 финала, 14.12.2026, Limoges, indoor hard. Участницы присутствуют в основной сетке. В доступном источнике Betfair указан понедельник 14 декабря, но точное локальное время не раскрыто. Официальный PDF Order of Play, доступный на момент проверки, содержал воскресенье 13 декабря, поэтому Monday OOP не подтверждён официально.[1] [2] [3] [4]
+**Матч:** Buffalo Sabres — Ottawa Senators, NHL, 14.12.2026 22:00 MSK.
 
-**Рынок:** победа Korpatsch в матче, без сетовых рынков. SteveG Tennis показывал Korpatsch 1.666, а Tennis Abstract — snapshot 1.74. Tennis Abstract Elo даёт Korpatsch 66.9% против 33.1% у Friedsam. В том же snapshot рыночная вероятность Korpatsch составляла 52.8%.[4] [5]
+**Рынок:** победа Ottawa с учётом овертайма и буллитов. Доступный диапазон — Ottawa -175…-182, то есть примерно 1.55–1.57. Основной порог — **не ниже 1.57**.
 
-**Почему выбор допускается:** направление модели и цена согласуются с фильтром 1.50. H2H указан как 0–2 в пользу Korpatsch. Это единственный найденный теннисный матч, который прошёл ценовой фильтр и имеет независимую оценку выше 50%.[4] [5]
+Ottawa имеет баланс 22–9–4 против 14–13–5 у Buffalo. Action Network давал Ottawa около -180. Dimers также фиксировал небольшой перевес Ottawa. Sportsgambler оценивал вероятность победы Ottawa в основное время примерно в 60%, а Dimers — вероятность победы Ottawa в 2-way ML около 59%.[11] [12] [13] [14]
 
-**Уверенность:** средняя. Преимущество модели заметное, но не максимальное из-за расхождения доступных цен 1.666 и 1.74, а также отсутствия подтверждённого официального Monday OOP.
+**Статус:** основной вариант при цене от 1.57. При цене 1.55–1.56 направление остаётся рабочим, но рынок переносится в альтернативы из-за короткой цены.
 
-**Риски:** точное время и официальное расписание понедельника требуют проверки до начала; прямая текущая котировка Betfair не открылась в извлечении; новости о травме или снятии именно у этой пары не подтверждены; коэффициент может опуститься ниже 1.50. Общий тотал геймов не используется: на доступных страницах DraftKings и Betfair не отображались одновременно конкретная линия и цена.[6] [7]
+**Риск:** доступная ML-цена близка к уровню, который требует примерно 63.7% вероятности при коэффициенте 1.57. Это снижает запас по цене. У Buffalo есть кадровые потери Samuelsson, Ostlund и Grzelcyk. У Ottawa вне игры Eklund и Foegele. Ellis ожидался стартовым вратарём Buffalo.[11]
 
-**Условие действия:** брать только после подтверждения официального OOP и цены не ниже 1.50. В экспресс не включать. Если WTA не подтвердит матч в заданном окне, выбор исключить.
+**Тотал:** Over 5.5 около 1.71, Under 5.5 около 2.16. Тотал не выбран, поскольку конкретное правило расчёта букмекерского рынка не было подтверждено. В отчёте NHL-тотал считается с учётом ОТ и буллитов только там, где это прямо подтверждено правилами букмекера.
 
-## Теннис: рассмотренные матчи
+**3-way:** рынок за 60 минут не включён. Полный набор подтверждённых цен на Ottawa, ничью и Buffalo не получен.
 
-| Матч | Статус | Причина |
-|---|---|---|
-| Anna-Lena Friedsam — Tamara Korpatsch, WTA 125 Limoges | **Включён условно** | Korpatsch ML выше 1.50; Elo 66.9%; есть H2H 0–2; требуется повторная проверка Monday OOP и цены. |
-| Sara Sorribes Tormo — Elsa Jacquemot | **Исключён** | Цена Jacquemot была около 1.55–1.666, но Tennis Abstract оценивал её только в 47.8% против 61.2% рыночной вероятности; существенный конфликт источников. |
-| Friedsam — Korpatsch, общий тотал геймов | **Исключён** | Конкретная линия и цена total не отображались в публичном извлечении DraftKings/Betfair. |
-| Остальные найденные фавориты: Alexandrova, Garland, Zhang, Stefanini, Minnen, Timofeeva, De Stefano, Ponchet и другие | **Исключены** | Коэффициенты ниже 1.50. Iatcenko и Teichmann также были ниже фильтра в одном из snapshots. |
-| ITF W50/W35/W15 на 14–20.12.2026 | **Исключены** | Календарь подтверждал турниры, но одновременно не были подтверждены официальный OOP, линия ML/total, независимая модель и новости состава. |
+### 2. Colorado Avalanche 2-way ML
 
-## Хоккей
+**Матч:** Utah Mammoth — Colorado Avalanche, NHL, 15.12.2026 05:00 MSK.
 
-Для NHL 2-way ML расчёт включает победу в основное время, овертайме и буллитах. NHL 3-way regulation-only рассчитывается только по итогам 60 минут; овертайм и буллиты в этом рынке означают ничью. Тотал NHL трактуется с учётом овертайма и буллитов, если букмекер явно не указал иное.
+**Рынок:** победа Colorado с учётом овертайма и буллитов. Ориентир Colorado около -145, то есть примерно **1.69**.
 
-Официальный NHL API показал пять матчей в окне.[8] Официальный календарь КХЛ на 14.12.2026 показывал No games; следующий блок начинался 15 декабря и находился вне заданного окна.[9] Страница Liiga на сезон 2026–27 при проверке не отдала подтверждённых матчей на 14 декабря, поэтому матчи Liiga не добавлены.[10]
+Dimers оценивал Colorado в 59.1% против 40.9% у Utah и прогнозировал счёт 3.6–2.9. Squawka давал прогноз 4–2 и называл Colorado около -145 справедливой ценой. SportsGambler также выбирал Colorado.[15] [16] [17]
 
-### Buffalo Sabres — Ottawa Senators
+**Статус:** основной вариант при цене от 1.69. Рекомендация имеет среднюю уверенность и требует небольшого объёма.
 
-**Время:** 14.12.2026, 22:00 MSK. Матч и время подтверждены NHL API и официальной карточкой.[8] [11]
+**Риск:** актуальные стартовые вратари и полный свежий список составов не подтверждены в доступных материалах. Линии, относящиеся к матчу 18.11.2026, не переносятся на игру 15 декабря.[15] [16]
 
-**Рынки:** 2-way ML Ottawa 1.57, Buffalo 2.45; ML включает ОТ и буллиты. 3-way regulation-only: Ottawa 1.90, ничья 4.35, Buffalo 3.40. Тотал 5.5: Over 1.70, Under 2.14; для NHL тотал указан с учётом ОТ и буллитов, если рынок не оговорён иначе.[12] [13]
+**Тотал:** актуальная подтверждённая цена не найдена. Ставка не рассматривается.
 
-**Оценка:** NHL preview указывал Buffalo 14–13–5 и Ottawa 22–9–4, а также ожидаемых вратарей Colten Ellis и Linus Ullmark. Sportsgambler давал Ottawa около 60% на победу в regulation, Dimers — 59.0% на ML с учётом ОТ и буллитов. Направление на Ottawa согласуется, но цена 1.57 соответствует примерно 63.6% до маржи и не даёт подтверждённого ценового перевеса. По тоталу источники конфликтуют: Dimers моделировал Under 6.0 с вероятностью 50.3%.[12] [13] [14]
-
-**Статус:** исключён из основных вариантов. ML не публикуется из-за отсутствия подтверждённого ценового перевеса. Тотал не публикуется из-за конфликта оценок. Уверенность в направлении Ottawa — средняя, уверенность в ставке — низкая.
-
-### Florida Panthers — Philadelphia Flyers
-
-**Время:** 15.12.2026, 03:00 MSK. Расписание подтверждено NHL API.[8] [15]
-
-**Рынки:** не публикуются. Доступен только ориентир BetSharp fair ML: Florida около 1.74 и Philadelphia около 2.36. Подтверждённой букмекерской цены, сопоставимой независимой модели и полного актуального набора стартовых вратарей в проверенных источниках нет.
-
-**Статус:** исключён. До появления официальных составов, вратарей и актуальной линии ставки нет. Правила рынков: ML включает ОТ и буллиты, 3-way — только 60 минут, тотал — с ОТ и буллитами, если иное не указано букмекером. Уверенность в решении «без ставки» — высокая.
-
-### Edmonton Oilers — Montreal Canadiens
-
-**Время:** 15.12.2026, 03:30 MSK. Расписание подтверждено NHL API.[8] [16]
-
-**Рынки:** не публикуются. Найденные материалы смешивали preview на 2026 и 2025 годы. Актуальные цена, стартовые вратари и модель именно для игры 15.12.2026 не согласованы.
-
-**Статус:** исключён из-за конфликта дат. Ноябрьские или прошлогодние линии нельзя переносить на этот матч. Уверенность в решении «без ставки» — высокая.
-
-### Utah Mammoth — Colorado Avalanche
-
-**Время:** 15.12.2026, 05:00 MSK, граница окна включительно. Матч присутствует в NHL API и официальной карточке.[8] [17]
-
-**Рынки:** не публикуются. Найденные числовые котировки -113/-106 и тотал 6.5 относились к матчу 18.11.2026, а не к декабрьской игре. Prediction market 40/60 не является сопоставимой букмекерской линией.[18] [19]
-
-**Статус:** исключён. Ноябрьские линии и несопоставимый prediction market не используются. Уверенность в решении «без ставки» — высокая.
-
-### Vancouver Canucks — San Jose Sharks
-
-**Время:** 15.12.2026, 06:00 MSK. Матч находится вне заданного окна и дополнительно не проходит ценовой фильтр по основному фавориту.[8] [20]
-
-**Рынки:** ориентир линии: Vancouver 2.76, San Jose 1.47, тотал 6.5 Over 1.76 и Under 2.08. San Jose ML 1.47 ниже минимального коэффициента 1.50. Для остальных рынков нет согласованной актуальной модели и официальных составов именно на эту игру.[20] [21]
-
-**Статус:** исключён по двум причинам: начало вне окна и ML San Jose ниже 1.50. Уверенность — высокая.
-
-## Баскетбол
-
-Для NBA и NCAA в отчёте ML и full-game totals трактуются как рынки, обычно включающие овертайм. Точная расчётная политика может отличаться по оператору, поэтому перед ставкой её нужно сверять на странице конкретного букмекера.
-
-Официальный календарь NBA показал 11 матчей 14 декабря. Матчи, начинавшиеся в 21:00 ET, соответствовали 05:00 MSK 15 декабря и рассматривались как граница окна; игра New Orleans — Lakers в 22:00 ET начиналась в 06:00 MSK и исключалась. На snapshot официального injury report 13.12.2026 21:45 ET несколько строк имели статус NOT YET SUBMITTED.[22] [23]
-
-### Toronto Raptors — Charlotte Hornets
-
-**Время:** 15.12.2026, 03:00 MSK. Матч подтверждён календарём NBA.[22]
-
-В injury report строка Toronto — Charlotte имела статус NOT YET SUBMITTED. Проверенной текущей цены ML или full-game total, а также одновременно подтверждённых составов и сопоставимой модели нет.[23] [24]
-
-**Статус:** исключён. NO BET до публикации линии и финального injury report. Уверенность в решении — высокая.
-
-### Brooklyn Nets — Detroit Pistons
-
-**Время:** 15.12.2026, 03:00 MSK. Матч подтверждён календарём NBA.[22]
-
-В injury report строка Brooklyn — Detroit имела статус NOT YET SUBMITTED. Текущие ML и total в доступном извлечении отсутствовали.[23] [24]
-
-**Статус:** исключён. Нужны финальный injury report и операторская линия. Уверенность — высокая.
-
-### Philadelphia 76ers — Orlando Magic
-
-**Время:** 15.12.2026, 03:00 MSK. Матч подтверждён календарём NBA.[22]
-
-В отчёте по травмам Paolo Banchero и Franz Wagner были указаны как out у Orlando, а часть статусов оставалась неполной. Проверенных текущих ML и total нет.[23] [25]
-
-**Статус:** исключён. Состав существенно влияет на оценку, но согласованного набора состава, модели и цены нет. Уверенность — высокая.
-
-### Washington Wizards — Boston Celtics
-
-**Время:** 15.12.2026, 03:30 MSK. Матч подтверждён календарём NBA.[22]
-
-В injury report Boston имел статус NOT YET SUBMITTED. Проверенных текущих ML и total нет.[23] [24]
-
-**Статус:** исключён до публикации состава Boston и точных линий. Уверенность — высокая.
-
-### Buena Vista — South Dakota State
-
-**Время:** 15.12.2026, 04:00 MSK. Матч подтверждён карточкой ESPN и находится внутри окна.[26]
-
-ESPN указывал South Dakota State 6–4 и результативность дома 3–1 в приведённом snapshot. ESPN Analytics Matchup Predictor давал Buena Vista 1.0% и South Dakota State 99.0%. Covers не показывал цену ML и total.[26] [27] [28]
-
-**Статус:** исключён из основных вариантов. Условный ML South Dakota State возможен только при появлении реальной цены, но публиковать ставку без неё нельзя. Full-game total исключён из-за отсутствия линии. Уверенность в направлении — высокая, уверенность в ставке — низкая из-за отсутствия цены.
-
-### Stetson — Cincinnati
-
-**Время:** 15.12.2026, 03:00 MSK. Матч присутствует в опубликованном Division I slate.[29] [30]
-
-Проверенного текущего ML, full-game total, финального официального игрового статуса и сопоставимой модели в доступных источниках нет.
-
-**Статус:** исключён. NO BET до появления полного набора данных. Уверенность — высокая.
-
-### Charleston — Belmont
-
-**Время:** 15.12.2026, 03:30 MSK. Матч присутствует в опубликованном Division I slate.[29] [30]
-
-Текущая цена ML, total и модельная оценка не были одновременно подтверждены.
-
-**Статус:** исключён. Уверенность в решении «без ставки» — высокая.
-
-### Northwestern State — UT Martin
-
-**Время:** 15.12.2026, 03:00 MSK. Матч присутствует в опубликованном Division I slate.[29] [30]
-
-Официальные новости состава, текущая линия и модельная оценка не были одновременно доступны.
-
-**Статус:** исключён. Уверенность в решении «без ставки» — высокая.
-
-### New Orleans Pelicans — Los Angeles Lakers
-
-**Время:** 15.12.2026, 06:00 MSK. Матч начинается после окончания окна и не рассматривается как доступный выбор.
-
-**Статус:** исключён по времени, независимо от наличия модели или линии.
-
-### Матчи NBA на границе 21:00 ET
-
-Матчи NBA, начинавшиеся в 21:00 ET, соответствуют 15.12.2026 05:00 MSK. Они рассматривались как граница окна, но Minnesota — Utah не включён в рекомендации: Covers показывал MIN +2.5/-120, UTA -2.5/-120 и total 134.5, однако ML не был опубликован, а проверенного набора модели и финальных составов не было.[31]
+**3-way:** рынок за 60 минут не подтверждён. Ставка не рассматривается.
 
 ## Альтернативы после основного выбора
 
-### Хороший вариант, но цена короткая
+### Хорошая короткая цена
 
-**Ottawa Senators 2-way ML — 1.57.** Цена проходит формальный фильтр 1.50 и направление поддерживается двумя независимыми оценками: около 60% на победу в regulation у Sportsgambler и 59.0% ML у Dimers. При этом цена 1.57 требует примерно 63.6% вероятности до маржи. Поэтому вариант отмечен как **«хороший вариант, но цена короткая»** и не включён в основные два выбора. Расчёт 2-way ML включает ОТ и буллиты.[12] [13] [14]
+**Ottawa Senators 2-way ML — 1.55–1.56.** Направление поддерживают Action Network, Dimers и Sportsgambler. Цена проходит формальный минимум 1.50, но ниже рабочего порога 1.57. Вариант оставлен как короткая цена, а не как отдельный третий основной выбор.[11] [12] [13] [14]
 
-### Коэффициент строго выше 1.50 и независимая оценка строго выше 50%, но вариант исключён
+### Коэффициент выше 1.50 и независимая оценка выше 50%, но вариант исключён из двух основных
 
-**Ottawa Senators 3-way regulation-only — 1.90.** Sportsgambler оценивал Ottawa примерно в 60% на победу в regulation, а коэффициент 1.90 строго выше 1.50. Вариант оставлен в альтернативном разделе, а не в основных выборах, потому что доступная оценка была представлена как ориентир на regulation, без второй независимой оценки именно для 3-way исхода и без полного согласования рыночной карточки. В 3-way рынке овертайм и буллиты рассчитываются как ничья после 60 минут.[12] [13]
+**Florida Panthers 2-way ML — около 1.72–1.74.** Dimers моделировал Florida с вероятностью 54.4% против 45.6% у Philadelphia. Отдельная computer projection давала счёт 4–3 в пользу Florida. Источники согласуются по направлению, но преимущество небольшое. Статус Tkachuk требовал повторной проверки, поэтому вариант оставлен альтернативой.[18] [19] [20] [21]
 
-**South Dakota State ML.** ESPN Analytics Matchup Predictor давал South Dakota State 99.0%, что выше 50%, но коэффициент не был опубликован. Условие строгого коэффициента выше 1.50 не подтверждено, поэтому это не букмекерская альтернатива и не выбор.[26] [27] [28]
+**Montreal Canadiens Under 6.5 — около 1.78.** Рынок имеет цену выше 1.50, но независимая оценка total не была согласована. Вариант допустим только после подтверждения, что конкретный букмекер включает ОТ и буллиты в расчёт тотала. Без такого подтверждения — пропуск.[22] [23] [24]
 
-**Tamara Korpatsch ML.** Этот вариант уже является основным условным выбором, а не альтернативой: доступный коэффициент 1.666–1.74 выше 1.50, независимая оценка 66.9% выше 50%.[4] [5]
+**Ottawa Senators 3-way regulation-only — ориентир около 1.90.** Независимая оценка Ottawa в основное время около 60% выше 50%, а цена выше 1.50. Вариант исключён из двух основных, поскольку оценка относится к победе в regulation, а полный 3-way рынок и все три цены не были согласованы. В 3-way рынке итог после 60 минут является ничьёй, если победитель определяется в ОТ или буллитах.[11] [12] [13]
 
-## Ограничения и контроль перед ставкой
+**South Dakota State ML.** ESPN Analytics давал South Dakota State 99.0%, но фактическая цена ML не была опубликована. Поэтому условие коэффициента выше 1.50 не подтверждено, и вариант не является ставкой.[34] [35] [36]
 
-- Для Korpatsch нужно подтвердить официальный Monday Order of Play, точное время и цену не ниже 1.50.
-- Для хоккея нельзя смешивать 2-way ML с 3-way regulation-only. В отчёте это различие указано для каждого рынка.
-- Для баскетбола ML и full-game totals обычно включают OT, но правило конкретного оператора проверяется отдельно.
-- Не использовать рынки с коэффициентом ниже 1.50, старые линии для другой даты, несопоставимые prediction markets или total без одновременно видимых линии и цены.
-- Не включать варианты в экспресс.
+## Теннис: рассмотренные матчи
+
+| Матч | Время и классификация | Рынки | Статус |
+|---|---|---|---|
+| Anna-Lena Friedsam — Tamara Korpatsch, WTA 125 Limoges | 15.12; источники расходятся между 18:00, 18:30 MSK, 03:00 и датой 14.12 | Korpatsch ML 1.68–1.79; total 21.0/21.5 | Исключён из ставок и рекомендаций |
+| Остальные матчи WTA/ITF, найденные в предыдущем пуле | Время и полный OOP одновременно не подтверждены | Часть фаворитов ниже 1.50; по остальным нет согласованного рынка и модели | Исключены |
+
+### Anna-Lena Friedsam — Tamara Korpatsch
+
+Официальная страница WTA подтверждает турнир Limoges 125 и участие Korpatsch, но доступный Order of Play не показал в извлечённом содержимом подтверждённое время этой пары.[1] [2] [3]
+
+NB-Bet указывал Korpatsch 1.68 и Friedsam 2.06. TonyBet в поисковом сниппете показывал Korpatsch 1.79 и Friedsam 1.89. Там же были Over 21.0 за 1.72, Under 21.0 за 2.00, Over 21.5 за 1.82 и Under 21.5 за 1.88.[5] [8]
+
+Korpatsch ведёт очные встречи 2–0, а по геймам — 24–13. Последняя указанная встреча завершилась 6–3, 6–4 в пользу Korpatsch.[6]
+
+Тотал не используется. Средние значения NB-Bet составляют 21.9 гейма для матчей Friedsam и 20.1 для Korpatsch, а две очные встречи завершились ниже 20 геймов. Это конфликтующее основание для выбора Over или Under.[5] [6]
+
+**Итог:** матч исключён из нового отчёта как ставочный кандидат. Причины — неподтверждённое официальное время, расхождение даты и времени в источниках, возможный выход за правую границу окна на 12 минут по наиболее конкретному расписанию, а также неполное подтверждение линии. Профили WTA помечали обеих теннисисток как Inactive на момент проверки.[7] [8]
+
+## Хоккей: полный рассмотренный пул
+
+Для хоккея применены разные правила рынков:
+
+- **2-way ML** — победитель матча с учётом овертайма и буллитов.
+- **3-way regulation-only** — результат после 60 минут. Если победитель определяется в овертайме или буллитах, расчётный исход 3-way — ничья.
+- **Total** — используется только при подтверждённом правиле конкретного букмекера. В большинстве NHL-линий full-game total включает овертайм; расчёт гола в буллитах может зависеть от правил оператора, поэтому неподтверждённые тоталы исключены.
+
+| Матч | Время MSK | Рассмотренные рынки | Итог |
+|---|---:|---|---|
+| Buffalo Sabres — Ottawa Senators | 14.12 22:00 | Ottawa 2-way 1.55–1.57; Over 5.5 около 1.71; Under 5.5 около 2.16; 3-way неполный | Основной выбор Ottawa от 1.57 |
+| Florida Panthers — Philadelphia Flyers | 15.12 03:00 | Florida 2-way 1.72–1.74; Philadelphia около 2.14; total не подтверждён | Альтернатива, небольшой lean Florida |
+| Edmonton Oilers — Montreal Canadiens | 15.12 03:30 | Montreal 2-way около 1.87; Edmonton около 1.95; Under 6.5 около 1.78; 3-way неполный | ML пропуск; Under только после проверки правила |
+| Utah Mammoth — Colorado Avalanche | 15.12 05:00 | Colorado 2-way около 1.69; Utah около 2.25–2.30; total не подтверждён | Основной выбор Colorado от 1.69 |
+| Vancouver Canucks — San Jose Sharks | 15.12 06:00 | San Jose около 1.47; Over 6.5 около 1.76; Under около 2.08 | Исключён: начало после 18:18 MSK, фаворит ниже 1.50 |
+| KHL | 14–15.12 | Официальный календарь не дал подходящего подтверждённого пула | Матчи не включены |
+| Liiga | 14–15.12 | Динамическая страница не дала одновременно линию, модель и новости составов | Матчи не включены |
+
+### Florida Panthers — Philadelphia Flyers
+
+**Время:** 15.12.2026 03:00 MSK. Официальная карточка NHL подтверждена.[15] [18]
+
+Dimers оценивал Florida в 54.4% против 45.6% у Philadelphia и прогнозировал 3.2–3.0. InsidetheRink фиксировал Florida около -135…-138, то есть примерно 1.72–1.74. Tkachuk имел статус day-to-day, а Eller был out.[18] [19] [20]
+
+**Решение:** альтернатива, а не основной выбор. Florida ML можно рассматривать от 1.72 только после проверки статуса Tkachuk. Total и 3-way исключены.
+
+### Edmonton Oilers — Montreal Canadiens
+
+**Время:** 15.12.2026 03:30 MSK.[16] [22]
+
+FanDuel показывал Montreal -115, Edmonton -105 и total 6.5 с Over 2.04 и Under 1.78. SportsGambler также склонялся к Montreal. У Edmonton упоминался Hyman IR, у Montreal — Kreider IR.[22] [23] [24]
+
+**Решение:** ML пропуск из-за близкой линии и отсутствия подтверждённого преимущества. Under 6.5 остаётся условной альтернативой только при подтверждении расчёта ОТ и буллитов конкретным букмекером. 3-way исключён из-за неполного рынка.
+
+### Buffalo Sabres — Ottawa Senators
+
+Описание и решение приведены в разделе основных вариантов. В 2-way рынке учитываются ОТ и буллиты. В 3-way рынке учитываются только 60 минут. Тотал не используется без подтверждённого settlement.
+
+### Utah Mammoth — Colorado Avalanche
+
+Описание и решение приведены в разделе основных вариантов. Источники сходятся по направлению на Colorado, но актуальные вратари и составы требуют проверки перед началом.
+
+### Vancouver Canucks — San Jose Sharks
+
+Матч начинается 15.12.2026 в 06:00 MSK. Это на 11 часов 42 минуты позже начала окна и после его правой границы 18:18 MSK. Даже без временного исключения San Jose ML около 1.47 ниже минимального коэффициента. Матч не рассматривается.
+
+## Баскетбол: полный рассмотренный пул
+
+Для NBA и NCAA **ML** означает победителя с учётом овертайма. **Full-game total** обычно включает овертайм, но окончательное settlement проверяется по правилам конкретного букмекера. Для баскетбола не применяются хоккейные правила ничьей после 60 минут.
+
+| Матч | Время MSK | Рынки и оценки | Итог |
+|---|---:|---|---|
+| Toronto Raptors — Charlotte Hornets | 15.12 00:00 | ESPN Predictor TOR 56.5%; DraftKings total 212.5; ML цена не показана | Условный lean TOR, без ставки без цены |
+| Brooklyn Nets — Detroit Pistons | 15.12 00:00 | ESPN Predictor DET 78.8%; spread DET -8.5; total 213.5; ML цена не показана | Исключён из-за статуса Cade Cunningham и отсутствия ML цены |
+| Philadelphia 76ers — Orlando Magic | 15.12 00:00 | PHI ML около 1.78 по цене -128; predictor PHI 60.1%; total 210.5 | Условная альтернатива только после проверки составов |
+| Southern Illinois — Little Rock | 15.12 01:00 | SIU ML 1.60; Little Rock 2.37; total 153.5 | Исключён: нет открытой независимой модели |
+| Kansas — UConn | 15.12 04:00 | Kansas 2.03; UConn 1.81; total 149.5 | Исключён: нет открытой модели и полного injury snapshot |
+| Gonzaga — Creighton | 15.12 06:00 | Gonzaga 1.81; Creighton 2.02; total 158.5 | Исключён по времени: начало после 18:18 MSK |
+| Buena Vista — South Dakota State | 15.12 04:00 | South Dakota State 99.0% ESPN Predictor; цена ML не показана | Направление сильное, ставка без подтверждённой цены невозможна |
+| Stetson — Cincinnati | 15.12 03:00 | Полный подтверждённый ML/total и модель не получены | Исключён |
+| Charleston — Belmont | 15.12 03:30 | Полный подтверждённый ML/total и модель не получены | Исключён |
+| Northwestern State — UT Martin | 15.12 03:00 | Линия, составы и модель не согласованы | Исключён |
+| Minnesota — Utah, NBA | 15.12 05:00 | Covers: MIN +2.5, UTA -2.5, total 134.5; ML не опубликован | Исключён из рекомендаций |
+| New Orleans Pelicans — Los Angeles Lakers | 15.12 06:00 | Начало после правой границы окна | Исключён по времени |
+
+### NBA-матчи
+
+**Toronto Raptors — Charlotte Hornets, 15.12 00:00 MSK.** ESPN Predictor давал Toronto 56.5%. DraftKings показывал total 212.5, но числовая ML цена в извлечённой карточке не отображалась. Матч оставлен как условный lean на Toronto без ставки до появления цены и финальных составов.[25] [26] [27]
+
+**Brooklyn Nets — Detroit Pistons, 15.12 00:00 MSK.** ESPN Predictor давал Detroit 78.8%, а DraftKings показывал spread Detroit -8.5 и total 213.5. В injury snapshot отсутствовал Cade Cunningham, а также был указан Jalen Duren; у Brooklyn были вне игры Moritz Wagner и Nolan Traore. Из-за состава и отсутствия ML цены матч исключён.[28] [29] [30]
+
+**Philadelphia 76ers — Orlando Magic, 15.12 00:00 MSK.** Цена Philadelphia -128 соответствует примерно 1.78. ESPN Predictor оценивал Philadelphia в 60.1%. У Philadelphia были заявлены потери Jaylen Brown, Dean Wade и Ariel Hukporti, а у Orlando — Franz Wagner, Paolo Banchero, Jonathan Isaac, Noah Penda и Izaiyah Nelson. Вариант оставлен альтернативой из-за кадровой дисперсии.[31] [32] [33]
+
+**Washington Wizards — Boston Celtics, 15.12 03:30 MSK.** В доступном injury report Boston имел статус NOT YET SUBMITTED. Проверенные текущие ML и total отсутствовали. Матч исключён.[25] [26]
+
+### NCAA men
+
+**Southern Illinois — Little Rock, 15.12 01:00 MSK.** Линия составляла SIU 1.60, Little Rock 2.37, total 153.5. Открытая страница BetIQ сообщала, что moneyline-прогнозы доступны по подписке. Матч исключён из-за отсутствия открытой независимой модели.[34] [35] [36]
+
+**Kansas — UConn, 15.12 04:00 MSK.** Линия составляла Kansas 2.03, UConn 1.81, total 149.5. Независимая открытая ML-модель и подтверждённый injury snapshot не получены. Матч исключён.[35] [36]
+
+**Gonzaga — Creighton, 15.12 06:00 MSK.** Линия составляла Gonzaga 1.81, Creighton 2.02, total 158.5. Начало находится после правой границы окна, поэтому матч исключён по времени.[35] [36]
+
+**Buena Vista — South Dakota State, 15.12 04:00 MSK.** ESPN Predictor оценивал South Dakota State в 99.0%. Цена ML не была показана. При появлении цены выше 1.50 направление стало бы кандидатом на проверку, но текущий отчёт не публикует ставку без фактического коэффициента.[34] [35] [36]
+
+**Stetson — Cincinnati, 15.12 03:00 MSK; Charleston — Belmont, 15.12 03:30 MSK; Northwestern State — UT Martin, 15.12 03:00 MSK.** Матчи присутствуют в NCAA slate, но одновременно подтверждённые линии, составы и независимые модели не получены. Все три события исключены.[35] [36]
+
+## Итог без ставки
+
+Основные варианты ограничены двумя хоккейными 2-way ML: Ottawa от 1.57 и Colorado от 1.69. В теннисе ставок нет. Friedsam—Korpatsch не включён: он относится к 15 декабря, а его фактическое время противоречиво и по наиболее конкретному расписанию выходит за окно. В баскетболе нет рынка, который одновременно подтверждает коэффициент, независимую оценку и составы на уровне основных вариантов.
+
+## Контроль перед ставкой
+
+1. Проверить цену Ottawa и Colorado непосредственно перед началом.
+2. Подтвердить стартовых вратарей и поздние изменения составов NHL.
+3. Не смешивать 2-way ML с 3-way regulation-only.
+4. Для хоккейного total проверить, включены ли ОТ и буллиты в settlement букмекера.
+5. Для NBA и NCAA проверить, что full-game total включает ОТ по правилам выбранного оператора.
+6. Для Friedsam—Korpatsch не использовать линию до официального подтверждения времени и актуального Order of Play.
+7. Не использовать рынки с коэффициентом ниже 1.50, старые линии для другой даты или prediction markets вместо букмекерской линии.
 
 ## References
 
 [1]: https://www.wtatennis.com/tournaments/1072/limoges-125/2026 "Официальная страница WTA Limoges 125 2026"
 [2]: https://www.wtatennis.com/tournaments/1072/limoges-125/2026/order-of-play "Официальный WTA Order of Play"
-[3]: https://wtafiles.wtatennis.com/pdf/draws/2026/1072/OP.pdf "WTA PDF Order of Play, опубликованный 12 декабря 2026"
-[4]: https://www.stevegtennis.com/draw-results/wta/Open%20BLS%20de%20Limoges%20-%20Limoges/2026 "SteveG Tennis: сетка, коэффициенты и H2H Limoges 2026"
-[5]: https://www.tennisabstract.com/current/2026WTALimoges125.html "Tennis Abstract: Elo и snapshot рынка Limoges 2026"
-[6]: https://sportsbook.draftkings.com/leagues/tennis/wta-limoges-125?category=match-lines&subcategory=total-games "DraftKings: WTA Limoges total games"
-[7]: https://www.betfair.com/betting/tennis/wta-limoges-2026/friedsam-v-tama-korpatsch/e-36431862 "Betfair: Friedsam — Korpatsch"
-[8]: https://api-web.nhle.com/v1/schedule/2026-12-14 "Официальный NHL API: расписание 14 декабря 2026"
-[9]: https://en.khl.ru/calendar/ "Официальный календарь КХЛ"
-[10]: https://www.liiga.fi/en/schedule?kausi=2026-2027&sarja=runkosarja "Официальный календарь Liiga 2026–27"
-[11]: https://www.nhl.com/gamecenter/buf-vs-ott/2026/12/14/2026020531 "NHL Gamecenter: Buffalo — Ottawa"
-[12]: https://www.nhl.com/news/buffalo-sabres-ottawa-senators-game-preview-december-14-2026 "NHL preview: Buffalo — Ottawa"
-[13]: https://www.sportsgambler.com/betting-tips/ice-hockey/buffalo-sabres-vs-ottawa-senators-prediction-odds-2026-12-14/ "Sportsgambler: Buffalo — Ottawa"
-[14]: https://www.dimers.com/nhl/predictions/2026_77_ott_buf "Dimers: Ottawa — Buffalo prediction"
-[15]: https://www.nhl.com/gamecenter/fla-vs-phi/2026/12/14/2026020532 "NHL Gamecenter: Florida — Philadelphia"
-[16]: https://www.nhl.com/gamecenter/edm-vs-mtl/2026/12/14/2026020533 "NHL Gamecenter: Edmonton — Montreal"
-[17]: https://www.nhl.com/gamecenter/uta-vs-col/2026/12/14/2026020534 "NHL Gamecenter: Utah — Colorado"
-[18]: https://www.covers.com/sport/hockey/nhl/matchup/382810 "Covers: Utah — Colorado matchup"
-[19]: https://robinhood.com/us/en/prediction-markets/mens-pro-hockey/events/utah-vs-colorado-dec-14-2026-ab18856f/ "Prediction market: Utah — Colorado"
-[20]: https://bleacherreport.com/game/vancouver-sabres-vs-ottawa-senators-2026-12-14-21-00 "Bleacher Report: доступный snapshot линии"
-[21]: https://www.nhl.com/gamecenter/van-vs-sjs/2026/12/14/2026020535 "NHL Gamecenter: Vancouver — San Jose"
-[22]: https://www.nba.com/games?date=2026-12-14 "Официальный календарь NBA на 14 декабря 2026"
-[23]: https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-13_09_45PM.pdf "NBA Injury Report на 13 декабря 2026, 21:45 ET"
-[24]: https://www.espn.com/nba/odds "ESPN NBA odds"
+[3]: https://wtafiles.wtatennis.com/pdf/draws/2026/1072/OP.pdf "WTA PDF Order of Play"
+[4]: https://www.tennislive.net/wta/match/anna-lena-friedsam-VS-tamara-korpatsch/open-bls-de-limoges-limoges-2026/ "TennisLive: Friedsam — Korpatsch, расписание"
+[5]: https://nb-bet.com/en/tennis/events/772782-anna-lena-fridzam-tamara-korpach-prognoz-na-match "NB-Bet: Friedsam — Korpatsch, статистика и линия"
+[6]: https://stevegtennis.com/head-to-head/women/Anna_Lena_Friedsam/Tamara_Korpatsch/ "SteveG Tennis: очные встречи Friedsam — Korpatsch"
+[7]: https://www.wtatennis.com/players/319091/anna-lena-friedsam "Официальный профиль Anna-Lena Friedsam"
+[8]: https://www.wtatennis.com/players/319571/tamara-korpatsch "Официальный профиль Tamara Korpatsch"
+[9]: https://johnnybet.com/app/betting-events/anna-lena-friedsam-tamara-korpatsch "JohnnyBet: Friedsam — Korpatsch"
+[10]: https://tonybet.com/prematch/tennis/1010004-wta-125k-limoges-france-women-singles/12726066-friedsam-anna-lena-korpatsch "TonyBet: Friedsam — Korpatsch"
+[11]: https://www.nhl.com/schedule/2026-12-14 "Официальный календарь NHL на 14 декабря 2026"
+[12]: https://www.nhl.com/gamecenter/buf-vs-ott/2026/12/14/2026020531 "NHL Gamecenter: Buffalo — Ottawa"
+[13]: https://www.actionnetwork.com/nhl/buffalo-sabres-vs-ottawa-senators-prediction-pick-nhl-odds-monday-december-14 "Action Network: Buffalo — Ottawa"
+[14]: https://www.dimers.com/nhl/news/buffalo-sabres-vs-ottawa-senators-prediction-12-14-2026-ac "Dimers: Buffalo — Ottawa prediction"
+[15]: https://www.nhl.com/gamecenter/uta-vs-col/2026/12/14/2026020534 "NHL Gamecenter: Utah — Colorado"
+[16]: https://www.dimers.com/nhl/predictions/2026_77_col_uta "Dimers: Utah — Colorado prediction"
+[17]: https://www.sportsgambler.com/betting-tips/ice-hockey/utah-mammoth-vs-colorado-avalanche-prediction-odds-2026-12-14/ "SportsGambler: Utah — Colorado"
+[18]: https://www.nhl.com/gamecenter/fla-vs-phi/2026/12/14/2026020532 "NHL Gamecenter: Florida — Philadelphia"
+[19]: https://www.espn.com/nhl/game/_/gameId/401892927/panthers-flyers "ESPN: Florida — Philadelphia"
+[20]: https://insidetherink.com/nhl-game-preview-florida-panthers-at-philadelphia-flyers-with-line-combinations-12-14-2026/ "Inside the Rink: Florida — Philadelphia"
+[21]: https://www.dimers.com/nhl/predictions/2026_77_phi_fla "Dimers: Florida — Philadelphia prediction"
+[22]: https://www.nhl.com/gamecenter/edm-vs-mtl/2026/12/14/2026020533 "NHL Gamecenter: Edmonton — Montreal"
+[23]: https://sportsbook.fanduel.com/hockey/nhl/edmonton-oilers-@-montreal-canadiens-36420791 "FanDuel: Edmonton — Montreal"
+[24]: https://www.sportsgambler.com/betting-tips/ice-hockey/edmonton-oilers-vs-montreal-canadiens-prediction-odds-2026-12-14/ "SportsGambler: Edmonton — Montreal"
 [25]: https://www.espn.com/nba/schedule "ESPN NBA schedule"
-[26]: https://www.espn.com/mens-college-basketball/game/_/gameId/401929435/buena-vista-s-dakota-st "ESPN: Buena Vista — South Dakota State"
-[27]: https://fullslate.live/college-basketball/2026-27/2026-12-14 "Full Slate: NCAA basketball slate 14 декабря 2026"
-[28]: https://www.covers.com/sport/basketball/ncaab/matchup/392407/odds "Covers: Buena Vista — South Dakota State odds"
-[29]: https://www.espn.com/mens-college-basketball/schedule "ESPN NCAA schedule"
-[30]: https://www.espn.com/mens-college-basketball/odds "ESPN NCAA odds"
-[31]: https://www.covers.com/sport/basketball/nba/matchup/392407/odds "Covers: Minnesota — Utah snapshot"
+[26]: https://www.espn.com/nba/game/_/gameId/401910104/raptors-hornets "ESPN: Toronto — Charlotte"
+[27]: https://sportsbook.draftkings.com/event/35183906 "DraftKings: Toronto — Charlotte"
+[28]: https://www.espn.com/nba/game/_/gameId/401910105/nets-pistons "ESPN: Brooklyn — Detroit"
+[29]: https://sportsbook.draftkings.com/event/35183907 "DraftKings: Brooklyn — Detroit"
+[30]: https://www.espn.com/nba/bpi "ESPN Analytics Matchup Predictor"
+[31]: https://www.espn.com/nba/game/_/gameId/401910106/76ers-magic "ESPN: Philadelphia — Orlando"
+[32]: https://sportsbook.draftkings.com/event/35183908 "DraftKings: Philadelphia — Orlando"
+[33]: https://ak-static.cms.nba.com/referee/injury/Injury-Report_2026-12-13_09_45PM.pdf "NBA Injury Report 13 декабря 2026"
+[34]: https://www.espn.com/mens-college-basketball/game/_/gameId/401929435/buena-vista-s-dakota-st "ESPN: Buena Vista — South Dakota State"
+[35]: https://www.espn.com/mens-college-basketball/schedule "ESPN NCAA men's schedule"
+[36]: https://www.espn.com/mens-college-basketball/odds "ESPN NCAA men's odds"
+[37]: https://betiq.teamrankings.com/college-basketball/predictions/moneyline/ "BetIQ: NCAA moneyline predictions"
+[38]: https://www.espn.com/mens-college-basketball/game/_/gameId/401920957/s-illinois-little-rock "ESPN: Southern Illinois — Little Rock"
+[39]: https://www.espn.com/mens-college-basketball/game/_/gameId/401909792/kansas-uconn "ESPN: Kansas — UConn"
+[40]: https://www.espn.com/mens-college-basketball/game/_/gameId/401909498/gonzaga-creighton "ESPN: Gonzaga — Creighton"
+[41]: https://www.nhl.com/gamecenter/edm-vs-mtl/2026/12/14/2026020533 "NHL Gamecenter: Edmonton — Montreal"
 
 **Автор:** Manus AI
